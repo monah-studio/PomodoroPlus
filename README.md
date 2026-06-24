@@ -14,6 +14,36 @@
 
 ---
 
+## 🇺🇸 English
+
+**TomatoMoment** is a Pomodoro timer that lives in your macOS menu bar. Stay focused with 25-minute work sprints, take timed breaks, and get **AI-powered break activity suggestions** when you finish a pomodoro — all without leaving your keyboard.
+
+### Features
+
+- 🍅 25-minute focus timer
+- ☕ 5-minute break timer
+- 🤖 **AI auto-suggestions for break activities** (requires DeepSeek API Key)
+- 📋 Session history log
+- ⏸️ Pause / Reset controls
+
+### Install
+
+```bash
+git clone https://github.com/monah-studio/TomatoMoment.git
+cd TomatoMoment
+pip install -r requirements.txt
+python src/tomatomoment.py
+```
+
+### AI Break Suggestions (optional)
+
+Open the menu bar → Settings, enter your DeepSeek API Key. After each pomodoro, the app will suggest a break activity, e.g.:
+
+> "Stand up and stretch, look out the window 🌿"  
+> "30 seconds of deep breathing 🧘"
+
+---
+
 ## ✨ 功能
 
 - 🍅 25分钟专注计时器
@@ -42,6 +72,18 @@ python src/tomatomoment.py
 
 > "站起来走走，看看窗外 🌿"
 > "做30秒深呼吸 🧘"
+
+---
+
+## 🙏 致谢 / Credits
+
+| Project | Role |
+|---------|------|
+| [DeepSeek](https://platform.deepseek.com) | AI break suggestion API |
+| [rumps](https://github.com/jaredks/rumps) | macOS menu bar framework |
+| [PyObjC](https://github.com/ronaldoussoren/pyobjc) | Python-macOS bridge |
+| [Pillow](https://python-pillow.org/) | Icon generation |
+| [Francesco Cirillo](https://francescocirillo.com/pages/pomodoro-technique) | The Pomodoro Technique |
 
 ---
 

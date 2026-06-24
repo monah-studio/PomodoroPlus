@@ -1,5 +1,5 @@
 
-<h1 align="center">PomodoroPlus 🍅</h1>
+<h1 align="center">TomatoMoment 🍅</h1>
 
 <p align="center">
   <b>Pomodoro timer with AI break suggestions — from your menu bar.</b><br>
@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/monah-studio/PomodoroPlus"><img src="https://img.shields.io/github/stars/monah-studio/PomodoroPlus?style=for-the-badge&logo=github" alt="Stars"></a>
+  <a href="https://github.com/monah-studio/TomatoMoment"><img src="https://img.shields.io/github/stars/monah-studio/TomatoMoment?style=for-the-badge&logo=github" alt="Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT"></a>
   <img src="https://img.shields.io/badge/macOS-✓-blue?logo=apple" alt="macOS">
 </p>
@@ -27,10 +27,10 @@
 ## 🚀 安装
 
 ```bash
-git clone https://github.com/monah-studio/PomodoroPlus.git
-cd PomodoroPlus
+git clone https://github.com/monah-studio/TomatoMoment.git
+cd TomatoMoment
 pip install -r requirements.txt
-python src/pomodoroplus.py
+python src/tomatomoment.py
 ```
 
 ---

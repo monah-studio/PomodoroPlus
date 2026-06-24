@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PomodoroPlus — Pomodoro timer with AI break suggestions."""
+"""TomatoMoment — Pomodoro timer with AI break suggestions."""
 
 import rumps
 import threading
@@ -17,8 +17,8 @@ from Foundation import NSBlockOperation, NSOperationQueue
 WORK_MIN = 25
 BREAK_MIN = 5
 DEEPSEEK_URL = "https://api.deepseek.com/v1/chat/completions"
-KEYCHAIN_ACCOUNT = "PomodoroPlus"
-KEYCHAIN_SERVICE = "com.pomodoroplus.apikey"
+KEYCHAIN_ACCOUNT = "TomatoMoment"
+KEYCHAIN_SERVICE = "com.tomatomoment.apikey"
 
 def main_thread(fn):
     op = NSBlockOperation.alloc().init()
@@ -57,11 +57,11 @@ def create_icon():
     # Tomato shape
     draw.ellipse([4,6,28,28],fill=(255,80,80,255))
     draw.ellipse([8,2,24,8],fill=(60,180,60,255))
-    path = os.path.join(tempfile.gettempdir(),"pomodoroplus_icon.png")
+    path = os.path.join(tempfile.gettempdir(),"tomatomoment_icon.png")
     img.save(path,"PNG")
     return path
 
-class PomodoroPlus(rumps.App):
+class TomatoMoment(rumps.App):
     def __init__(self):
         icon_path = create_icon()
         super().__init__("🍅", icon=icon_path, template=False)
@@ -109,7 +109,7 @@ class PomodoroPlus(rumps.App):
         self.remaining = WORK_MIN * 60
         self.timer.start()
         self.build_menu()
-        main_thread(lambda: rumps.notification("PomodoroPlus","🍅 开始专注","25分钟，全力以赴！"))
+        main_thread(lambda: rumps.notification("TomatoMoment","🍅 开始专注","25分钟，全力以赴！"))
 
     def pause(self, _=None):
         self.timer.stop()
@@ -139,7 +139,7 @@ class PomodoroPlus(rumps.App):
     def _work_done(self):
         now = datetime.now().strftime("%H:%M")
         self.session_log.append(f"🍅 {now} 完成1个番茄")
-        main_thread(lambda: rumps.notification("PomodoroPlus","🎉 番茄完成！","休息5分钟吧 ☕"))
+        main_thread(lambda: rumps.notification("TomatoMoment","🎉 番茄完成！","休息5分钟吧 ☕"))
         self.state = "break"
         self.remaining = BREAK_MIN * 60
         self.timer.start()
@@ -148,7 +148,7 @@ class PomodoroPlus(rumps.App):
         threading.Thread(target=self._suggest_break, daemon=True).start()
 
     def _break_done(self):
-        main_thread(lambda: rumps.notification("PomodoroPlus","☕ 休息结束","开始下一个番茄！🍅"))
+        main_thread(lambda: rumps.notification("TomatoMoment","☕ 休息结束","开始下一个番茄！🍅"))
         self.state = "idle"
         self.remaining = WORK_MIN * 60
         self.build_menu()
@@ -156,7 +156,7 @@ class PomodoroPlus(rumps.App):
     def _suggest_break(self):
         suggestion = call_ai(f"It's {datetime.now().strftime('%H:%M')}. Suggest a 5-minute break activity.")
         if suggestion:
-            main_thread(lambda: rumps.notification("PomodoroPlus","💡 AI 休息建议", suggestion[:80]))
+            main_thread(lambda: rumps.notification("TomatoMoment","💡 AI 休息建议", suggestion[:80]))
 
     def settings(self, _):
         current = get_api_key()
@@ -167,8 +167,8 @@ class PomodoroPlus(rumps.App):
         r = win.run()
         if r.clicked == 1 and r.text.strip():
             store_api_key(r.text.strip())
-            rumps.notification("PomodoroPlus","✅ Key已保存","")
+            rumps.notification("TomatoMoment","✅ Key已保存","")
 
 if __name__ == "__main__":
-    app = PomodoroPlus()
+    app = TomatoMoment()
     app.run()
